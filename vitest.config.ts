@@ -19,6 +19,7 @@ export default defineConfig({
           name: "integration",
           include: ["tests/**/*.test.ts"],
           globalSetup: "./tests/setup-db.ts",
+          setupFiles: "./tests/mocks.ts",
           fileParallelism: false,
           env: {
             DATABASE_URL: process.env.TEST_DATABASE_URL ?? "",

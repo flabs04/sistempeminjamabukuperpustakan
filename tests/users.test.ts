@@ -1,49 +1,17 @@
 import { eq } from "drizzle-orm"
-import { afterAll, beforeEach, describe, expect, it, vi } from "vitest"
+import { afterAll, beforeEach, describe, expect, it } from "vitest"
 
-import type { Role } from "@/lib/roles"
-
-/** Stands in for the request Next would provide to `headers()`. */
-const context = vi.hoisted(() => ({ headers: new Headers() }))
-vi.mock("next/headers", () => ({ headers: async () => context.headers, cookies: async () => ({ set: () => {} }) }))
-
-import * as authRoute from "@/app/api/auth/[...all]/route"
 import * as userRoute from "@/app/api/users/[id]/route"
 import * as passwordRoute from "@/app/api/users/[id]/password/route"
 import * as usersRoute from "@/app/api/users/route"
 import { db } from "@/server/db"
 import { auditLog, session, user } from "@/server/db/schema"
-import { createUser } from "@/server/services/users"
 
-const ORIGIN = "http://localhost:3000"
-const PASSWORD = "kata-sandi-uji-1"
+import { PASSWORD, authCall, cookieFor, make, none, params, request, resetDatabase, signIn } from "./helpers"
 
-const make = (role: Role, email: string) => createUser({ name: `Uji ${role}`, email, password: PASSWORD, role }, null)
+const withId = (id: string) => params({ id })
 
-const authCall = (path: string, body: unknown, cookie = "") =>
-  authRoute.POST(new Request(`${ORIGIN}/api/auth${path}`, { method: "POST", headers: { "content-type": "application/json", origin: ORIGIN, cookie }, body: JSON.stringify(body) }))
-
-const signIn = (email: string, password = PASSWORD) => authCall("/sign-in/email", { email, password })
-
-async function cookieFor(email: string, password = PASSWORD): Promise<string> {
-  const response = await signIn(email, password)
-  expect(response.status).toBe(200)
-  return response.headers.getSetCookie().map((cookie) => cookie.split(";")[0]).join("; ")
-}
-
-function request(cookie: string, path: string, method = "GET", body?: unknown, origin: string | null = ORIGIN): Request {
-  const headers = new Headers({ cookie, "content-type": "application/json" })
-  if (origin) headers.set("origin", origin)
-  context.headers = headers
-  return new Request(ORIGIN + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
-}
-const none = { params: Promise.resolve({}) }
-const withId = (id: string) => ({ params: Promise.resolve({ id }) })
-
-beforeEach(async () => {
-  await db().delete(auditLog)
-  await db().delete(user)
-})
+beforeEach(resetDatabase)
 afterAll(() => db().$client.end())
 
 describe("access", () => {
