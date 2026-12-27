@@ -1,5 +1,4 @@
-# Production stack for one server. Local development only needs the database:
-#   docker compose -f compose.yaml -f compose.dev.yaml up -d postgres
+# Production stack for one server. For a local database, see compose.dev.yaml.
 name: perpustakaan
 
 x-app-env: &app-env

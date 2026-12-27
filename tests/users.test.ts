@@ -68,12 +68,15 @@ describe("access", () => {
     }
   })
 
-  it("has no public sign-up, and nobody can raise their own role", async () => {
+  it("has no public sign-up, and nobody can edit their own account", async () => {
     expect((await authCall("/sign-up/email", { name: "X", email: "x@example.com", password: PASSWORD })).ok).toBe(false)
     const viewer = await make("viewer", "viewer@example.com")
-    await authCall("/update-user", { role: "admin", isActive: true }, await cookieFor(viewer.email))
+    const cookie = await cookieFor(viewer.email)
+    for (const body of [{ role: "admin", isActive: true }, { name: "Nama Orang Lain" }]) {
+      expect((await authCall("/update-user", body, cookie)).ok).toBe(false)
+    }
     const [row] = await db().select().from(user).where(eq(user.id, viewer.id))
-    expect(row.role).toBe("viewer")
+    expect(row).toMatchObject({ role: "viewer", name: viewer.name })
   })
 
   it("rejects a wrong password", async () => {
@@ -96,10 +99,11 @@ describe("managing staff", () => {
     const found = await (await usersRoute.GET(request(cookie, "/api/users?q=100%25&role=librarian&status=active&sort=-lastSignInAt,name,evil"), none)).json()
     expect(found).toMatchObject({ total: 1, page: 1, pageCount: 1 })
 
-    const patched = await userRoute.PATCH(request(cookie, `/api/users/${staff.id}`, "PATCH", { name: "Nama Baru" }), withId(staff.id))
+    const patched = await userRoute.PATCH(request(cookie, `/api/users/${staff.id}`, "PATCH", { name: "Nama Baru", email: staff.email, role: staff.role }), withId(staff.id))
     expect((await patched.json()).name).toBe("Nama Baru")
-    const actions = (await db().select().from(auditLog)).map((entry) => entry.action)
-    expect(actions).toEqual(expect.arrayContaining(["user.create", "user.update"]))
+    // The form sends every field; the log keeps only what changed.
+    const [update] = await db().select().from(auditLog).where(eq(auditLog.action, "user.update"))
+    expect(update.data).toEqual({ name: { from: "Petugas 100%", to: "Nama Baru" } })
   })
 
   it("explains invalid and duplicate input per field", async () => {

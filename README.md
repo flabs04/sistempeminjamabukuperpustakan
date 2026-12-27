@@ -4,7 +4,7 @@ Next.js 16, PostgreSQL, Drizzle, Better Auth. Rencana dan aturan ada di [`contex
 
 ## Menjalankan di komputer
 
-Butuh Node 24, pnpm 10, dan PostgreSQL 16 atau lebih baru.
+Butuh Node 24, pnpm 10, dan PostgreSQL 16 atau lebih baru. Kalau punya Docker, database bisa dinyalakan dengan `docker compose -f compose.dev.yaml up -d`.
 
 1. Salin `.env.example` menjadi `.env`, lalu isi nilainya. Untuk `BETTER_AUTH_SECRET`, jalankan `openssl rand -base64 32`.
 2. Pasang dependensi dan siapkan database:

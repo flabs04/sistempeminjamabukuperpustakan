@@ -166,7 +166,7 @@ Setiap layar data menangani semua kondisi ini:
 | Gagal | `ErrorState` + Coba lagi |
 | Tanpa akses | Halaman 403 |
 
-Template menyediakan `?latency=800`, `?fail=1`, dan `?empty=1` pada adapter memori. Adapter HTTP perlu mendukungnya di mode development.
+Untuk mencobanya, perlambat atau blokir permintaan `/api/` lewat DevTools browser.
 
 ## 7. Bahasa dan format
 

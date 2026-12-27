@@ -21,13 +21,16 @@ function create() {
     },
     user: {
       additionalFields: {
-        // `input: false` stops anyone from raising their own role through /update-user.
+        // `input: false` stops anyone from setting these through Better Auth's own endpoints.
         role: { type: "string", required: true, input: false },
         isActive: { type: "boolean", required: true, input: false },
       },
     },
     session: { expiresIn: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
-    rateLimit: { customRules: { "/sign-in/email": { window: 60, max: 5 } } },
+    // Per address, and a whole library shares one: 20 staff must be able to sign in at opening time.
+    rateLimit: { customRules: { "/sign-in/email": { window: 60, max: 30 } } },
+    // Only an admin edits names, through /api/users, where it is validated and audited.
+    disabledPaths: ["/update-user"],
     databaseHooks: {
       session: {
         create: {

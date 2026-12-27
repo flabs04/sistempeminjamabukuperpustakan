@@ -1,4 +1,18 @@
-# Opens the database to this computer only.
+# A database for local development, open to this computer only:
+#   docker compose -f compose.dev.yaml up -d
+#   DATABASE_URL=postgres://perpus:perpus@localhost:5432/perpus
+name: perpustakaan-dev
+
 services:
   postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: perpus
+      POSTGRES_DB: perpus
+      POSTGRES_PASSWORD: perpus
     ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+volumes:
+  postgres:

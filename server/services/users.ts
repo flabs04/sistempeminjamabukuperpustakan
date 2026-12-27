@@ -100,14 +100,17 @@ export async function updateUser(id: string, patch: UpdateUserInput, actorId: st
       if (id === actorId && losesAdmin) {
         throw new AppError(422, "SELF_LOCKOUT", "Anda tidak dapat mengubah peran atau menonaktifkan akun sendiri.")
       }
-      if (Object.keys(patch).length === 0) {
+      const changes = Object.fromEntries(
+        (Object.keys(patch) as (keyof UpdateUserInput)[]).filter((key) => patch[key] !== undefined && patch[key] !== before[key]).map((key) => [key, { from: before[key], to: patch[key] }])
+      )
+      if (Object.keys(changes).length === 0) {
         return
       }
       await tx.update(user).set(patch).where(eq(user.id, id))
       if (patch.isActive === false) {
         await tx.delete(session).where(eq(session.userId, id))
       }
-      await audit(tx, { userId: actorId, action: "user.update", entity: "user", entityId: id, data: { fields: Object.keys(patch), role: patch.role, isActive: patch.isActive } })
+      await audit(tx, { userId: actorId, action: "user.update", entity: "user", entityId: id, data: changes })
     })
   } catch (error) {
     rethrowDuplicateEmail(error)
