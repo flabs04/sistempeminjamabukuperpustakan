@@ -12,9 +12,9 @@
     "test": "vitest run",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx server/db/migrate.ts",
-    "db:seed": "tsx server/db/seed.ts",
-    "user:create": "tsx server/cli/create-user.ts"
+    "db:migrate": "tsx --env-file-if-exists=.env server/db/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env server/db/seed.ts",
+    "user:create": "tsx --env-file-if-exists=.env server/cli/create-user.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

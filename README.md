@@ -1,30 +1,43 @@
 # Sistem Peminjaman Buku Perpustakaan
 
-Next.js 16, PostgreSQL, Drizzle, Better Auth. Rencana dan aturan ada di [`context/`](./context); status pengerjaan di [`context/TASKS.md`](./context/TASKS.md).
+Next.js 16, PostgreSQL, Drizzle, Better Auth. Melanjutkan proyek ini? Mulai dari [`HANDOFF.md`](./HANDOFF.md). Rencana dan aturan ada di [`context/`](./context).
 
 ## Menjalankan di komputer
 
-Butuh Node 24, pnpm 10, dan PostgreSQL 16 atau lebih baru. Kalau punya Docker, database bisa dinyalakan dengan `docker compose -f compose.dev.yaml up -d`.
+Butuh [Node 24](https://nodejs.org), pnpm 10 (`npm install -g pnpm@10.33.2`), dan Docker Desktop untuk database. Tanpa Docker, pakai PostgreSQL 16 atau lebih baru dan sesuaikan `DATABASE_URL`.
 
-1. Salin `.env.example` menjadi `.env`, lalu isi nilainya. Untuk `BETTER_AUTH_SECRET`, jalankan `openssl rand -base64 32`.
-2. Pasang dependensi dan siapkan database:
+1. Salin `.env.example` menjadi `.env`, lalu isi `BETTER_AUTH_SECRET` dengan hasil perintah ini:
 
 ```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+2. Nyalakan database, pasang dependensi, dan siapkan tabel:
+
+```bash
+docker compose -f compose.dev.yaml up -d
 pnpm install
-set -a; . ./.env; set +a
 pnpm db:migrate
 pnpm db:seed
 ```
 
-3. Buat admin pertama. Kata sandi minimal 10 karakter, dan tidak tersimpan di riwayat terminal:
+3. Buat admin pertama. Kata sandi minimal 10 karakter. macOS atau Linux:
 
 ```bash
 read -rs USER_PASSWORD && export USER_PASSWORD
 pnpm user:create --name "Nama Admin" --email admin@example.com --role admin
-unset USER_PASSWORD
+```
+
+Windows PowerShell:
+
+```powershell
+$env:USER_PASSWORD = "ganti-kata-sandi-ini"
+pnpm user:create --name "Nama Admin" --email admin@example.com --role admin
 ```
 
 4. Jalankan `pnpm dev`, lalu buka <http://localhost:3000/sign-in>.
+
+Kamera untuk scan hanya jalan di `localhost` atau HTTPS. Membuka alamat IP komputer dari HP tidak cukup.
 
 ## Perintah
 
@@ -34,6 +47,12 @@ unset USER_PASSWORD
 | `pnpm test` | Semua test. Butuh `TEST_DATABASE_URL` ke database berakhiran `_test`, **yang isinya akan dihapus** |
 | `pnpm db:generate --name <nama>` | Membuat migrasi dari `server/db/schema.ts` |
 | `pnpm db:migrate` | Menjalankan migrasi |
+
+Database untuk test dibuat sekali:
+
+```bash
+docker compose -f compose.dev.yaml exec postgres createdb -U perpus perpus_test
+```
 
 ## Deploy ke VPS
 
