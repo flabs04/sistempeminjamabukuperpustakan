@@ -254,6 +254,8 @@ CREATE TABLE loan (
 );
 CREATE UNIQUE INDEX loan_one_active_per_copy ON loan (copy_id) WHERE status = 'active';
 CREATE INDEX loan_member_idx ON loan (member_id, status);
+CREATE INDEX loan_loaned_at_idx ON loan (loaned_at);
+CREATE INDEX loan_returned_at_idx ON loan (returned_at);
 CREATE INDEX loan_due_idx ON loan (due_on) WHERE status = 'active';
 
 CREATE TABLE reservation (

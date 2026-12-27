@@ -16,13 +16,15 @@ Setiap fase dapat dipakai sendiri. Jangan mulai fase berikutnya sebelum **Selesa
 
 ## Fase 1: Inti perpustakaan (rilis pertama)
 
-- [ ] Buku, eksemplar, kategori, rak: KAT-1–3
-- [ ] Anggota dan jenis anggota: ANG-1–3
-- [ ] Barcode: scanner USB, kamera, ketik manual, cetak label: SCN-1–5
-- [ ] Pinjam, kembali, perpanjang, rusak, hilang: SIR-1–6
-- [ ] Denda dan pembayaran: DND-1–4
-- [ ] Ringkasan dan log audit: LAP-1–2, OPR-5
-- [ ] Backup dan uji pemulihan
+- [x] Buku, eksemplar, kategori, rak: KAT-1–3
+- [x] Anggota dan jenis anggota: ANG-1–3
+- [x] Barcode: scanner USB, kamera, ketik manual, cetak label: SCN-1–5
+- [x] Pinjam, kembali, perpanjang, rusak, hilang: SIR-1–6
+- [x] Denda dan pembayaran: DND-1–4
+- [x] Ringkasan dan log audit: LAP-1–2, OPR-5
+- [x] Skrip backup; pemulihan database sudah dicoba di mesin development
+- [ ] Uji label cetak dengan scanner USB dan kamera HP sungguhan
+- [ ] Uji backup dan pemulihan di server asli
 
 **Selesai bila:** label hasil cetak dapat di-scan dengan scanner USB dan HP; dua pinjaman bersamaan atas eksemplar yang sama hanya berhasil satu; contoh hitung denda di PRD menghasilkan Rp 1.500.
 

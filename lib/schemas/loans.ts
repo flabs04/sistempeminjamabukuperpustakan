@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 import type { Book, Copy } from "./catalog"
-import { id, rupiah } from "./common"
+import { day, id, rupiah } from "./common"
 
 export const checkoutSchema = z.strictObject({
   /** Made by the browser once per basket, so a retry returns the first result. */
@@ -12,6 +12,8 @@ export const checkoutSchema = z.strictObject({
 export const returnSchema = z
   .strictObject({ barcode: z.string().trim().min(1), condition: z.enum(["good", "fair", "damaged"]).optional(), damageFee: rupiah.optional() })
   .refine((input) => !input.damageFee || input.condition === "damaged", { path: ["damageFee"], message: "Biaya kerusakan hanya untuk buku rusak." })
+/** The due day on screen, so repeating a lost request cannot renew twice. */
+export const renewSchema = z.strictObject({ dueOn: day })
 export const markLostSchema = z.strictObject({ fee: rupiah })
 
 export type CheckoutInput = z.infer<typeof checkoutSchema>

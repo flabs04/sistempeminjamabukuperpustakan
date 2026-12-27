@@ -34,6 +34,8 @@ services:
     build: { context: ., target: web }
     restart: unless-stopped
     environment: *app-env
+    volumes:
+      - storage:/app/storage
     depends_on:
       migrate: { condition: service_completed_successfully }
 
@@ -50,4 +52,5 @@ services:
 
 volumes:
   postgres:
+  storage:
   caddy:

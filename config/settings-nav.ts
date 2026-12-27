@@ -1,4 +1,4 @@
-import { PaletteIcon, UserIcon, UsersIcon } from "lucide-react"
+import { HistoryIcon, LibraryIcon, PaletteIcon, ScaleIcon, UserIcon, UsersIcon } from "lucide-react"
 
 import type { SettingsGroup } from "@/kit/settings/settings-layout"
 import type { Role } from "@/lib/roles"
@@ -14,7 +14,17 @@ export function settingsNav(role: Role): SettingsGroup[] {
       ],
     },
     ...(role === "admin"
-      ? [{ label: "Perpustakaan", items: [{ title: "Pengguna", href: "/dashboard/settings/users", icon: UsersIcon }] }]
+      ? [
+          {
+            label: "Perpustakaan",
+            items: [
+              { title: "Perpustakaan", href: "/dashboard/settings/library", icon: LibraryIcon },
+              { title: "Aturan", href: "/dashboard/settings/rules", icon: ScaleIcon },
+              { title: "Pengguna", href: "/dashboard/settings/users", icon: UsersIcon },
+              { title: "Log audit", href: "/dashboard/settings/audit", icon: HistoryIcon },
+            ],
+          },
+        ]
       : []),
   ]
 }

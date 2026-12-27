@@ -10,7 +10,7 @@ export function SettingsFrame({ role, children }: { role: Role; children: React.
     <SettingsLayout
       groups={settingsNav(role)}
       title="Pengaturan"
-      description={role === "admin" ? "Akun Anda, tampilan aplikasi, dan pengguna yang boleh masuk." : "Akun Anda dan tampilan aplikasi."}
+      description={role === "admin" ? "Akun Anda, aturan perpustakaan, dan pengguna yang boleh masuk." : "Akun Anda dan tampilan aplikasi."}
     >
       {children}
     </SettingsLayout>

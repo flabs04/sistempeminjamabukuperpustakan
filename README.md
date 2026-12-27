@@ -51,6 +51,19 @@ docker compose run --rm -e USER_PASSWORD migrate pnpm user:create --name "Nama A
 unset USER_PASSWORD
 ```
 
+### Backup
+
+`deploy/backup.sh <folder>` menyimpan database dan unggahan, lalu memeriksa bahwa hasilnya terbaca. Jadwalkan tiap hari (contoh cron ada di dalam file), dan salin foldernya ke luar server.
+
+Uji pemulihan sebulan sekali ke database terpisah, supaya data asli tidak tersentuh:
+
+```bash
+docker compose exec postgres createdb -U perpus perpus_restore_check
+docker compose exec -T postgres pg_restore -U perpus -d perpus_restore_check --exit-on-error < /srv/backup/db-TANGGAL.dump
+docker compose exec postgres psql -U perpus -d perpus_restore_check -c "select count(*) from loan"
+docker compose exec postgres dropdb -U perpus perpus_restore_check
+```
+
 ## Lisensi
 
 Tampilan berasal dari template [Chronicle](https://github.com/shadcnstore/shadcn-dashboard-landing-template) (MIT, lihat `LICENSE`). Font di `app/fonts` memakai SIL Open Font License.

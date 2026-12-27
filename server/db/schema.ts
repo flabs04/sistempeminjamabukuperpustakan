@@ -270,6 +270,8 @@ export const loan = pgTable("loan", {
 	loanedBy: text("loaned_by").notNull(),
 	returnedBy: text("returned_by"),
 }, (table) => [
+	index("loan_loaned_at_idx").on(table.loanedAt),
+	index("loan_returned_at_idx").on(table.returnedAt),
 	index("loan_due_idx").using("btree", table.dueOn).where(sql`(status = 'active'::loan_status)`),
 	index("loan_member_idx").using("btree", table.memberId, table.status),
 	uniqueIndex("loan_one_active_per_copy").using("btree", table.copyId).where(sql`(status = 'active'::loan_status)`),

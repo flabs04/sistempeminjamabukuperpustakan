@@ -128,10 +128,13 @@ Respons daftar mengikuti `ListResult`: `{ rows, total, page, pageSize, pageCount
 | `GET /api/scan/:code` | – | Petugas |
 | `POST /api/loans/checkout` | `{ checkoutId, memberId, copyIds[] }` | Petugas |
 | `POST /api/loans/return` | `{ barcode, condition, damageFee? }` | Petugas |
-| `POST /api/loans/:id/renew` | – | Petugas |
+| `POST /api/loans/:id/renew` | `{ dueOn }` (jatuh tempo yang terlihat) | Petugas |
 | `POST /api/loans/:id/mark-lost` | `{ fee }` | Petugas |
 | `POST /api/reservations` | `{ bookId, memberId }` | Petugas |
 | `POST /api/fines/:id/payments` | `{ paymentId, amount, method }` | Petugas |
+| `POST /api/fines/:id/corrections` | `{ paymentId, amount, method, note }` | Admin |
+| `GET /api/summary/badges` | – | Petugas |
+| `GET /api/audit` | – | Admin |
 | `POST /api/fines/:id/waive` | `{ reason }` | Admin |
 | `POST /api/conversations/:id/messages` | `{ messageId, body }` | Petugas |
 | `POST /api/conversations/:id/mode` | `{ mode }` | Petugas |
@@ -150,7 +153,7 @@ Respons daftar mengikuti `ListResult`: `{ rows, total, page, pageSize, pageCount
 | 400 | `VALIDATION_ERROR` |
 | 401 / 403 | `UNAUTHENTICATED` / `FORBIDDEN` |
 | 404 | `NOT_FOUND`, `BARCODE_UNKNOWN` |
-| 409 | `COPY_NOT_AVAILABLE`, `ALREADY_RETURNED`, `RESERVATION_EXISTS` |
+| 409 | `COPY_NOT_AVAILABLE`, `ALREADY_RETURNED`, `ALREADY_RENEWED`, `CHECKOUT_CONFLICT`, `RESERVATION_EXISTS` |
 | 422 | `MEMBER_INACTIVE`, `MEMBER_EXPIRED`, `LOAN_LIMIT_REACHED`, `HAS_OVERDUE`, `FINE_LIMIT_REACHED`, `RENEWAL_NOT_ALLOWED` |
 | 429 | `RATE_LIMITED` |
 
