@@ -33,7 +33,7 @@ Satu repo, satu bahasa, dua proses:
 | UI | Tailwind 4, shadcn/ui di atas **Base UI** (bukan Radix) | Bawaan template |
 | Data klien | TanStack Query 5, TanStack Table 9, nuqs | Bawaan template |
 | Form | React Hook Form + Zod 4 | Bawaan template |
-| Database | PostgreSQL 17+ | Transaksi, partial unique index, pencarian trigram |
+| Database | PostgreSQL 17 (produksi); minimal 16 | Transaksi, partial unique index, pencarian trigram |
 | ORM | Drizzle 0.45 | SQL terlihat jelas, didukung Better Auth |
 | Auth | Better Auth 1.7 | Sesi di database sendiri |
 | WhatsApp | Baileys 7.3 (`baileys`, non-official) | Tanpa browser, lebih ringan dari whatsapp-web.js yang butuh Puppeteer |
@@ -62,7 +62,10 @@ server/                    Hanya server
   db/migrations/           Migrasi SQL
   services/                Aturan bisnis: loans.ts, fines.ts, ...
   auth.ts                  Konfigurasi Better Auth
-  policy.ts                Tabel hak akses
+  session.ts               Pengguna yang sedang login
+  api.ts                   Pembungkus route: origin, sesi, peran, validasi, error
+  cli/                     Perintah terminal, misalnya membuat admin
+tests/                     Test integrasi dengan PostgreSQL
 worker/
   index.ts                 Mulai, heartbeat, berhenti rapi
   whatsapp.ts              Satu-satunya file yang mengimpor Baileys
@@ -311,4 +314,4 @@ Test otomatis tidak pernah menghubungi WhatsApp asli; `worker/whatsapp.ts` digan
 
 Diuji pada commit `89c1565`, Node 22: typecheck, 87 test, dan build lolos.
 
-`pnpm audit --prod` menemukan 9 kerentanan: 1 kritis, 3 tinggi, 5 sedang. Yang kritis ada di `cross-spawn`, terbawa oleh CLI `shadcn`, dan khusus Windows. Paket itu hanya dipakai saat build, jadi pindahkan ke `devDependencies`. Perbarui juga `es-toolkit` (lewat `recharts`) dan periksa ulang sebelum rilis.
+`pnpm audit --prod` pada template asli menemukan 9 kerentanan, 1 di antaranya kritis. Setelah `shadcn` dipindah ke `devDependencies` dan paket turunan diperbarui lewat `overrides` di `pnpm-workspace.yaml`, tersisa 1 tingkat sedang: `esbuild` milik `drizzle-kit`, yang hanya berpengaruh pada server development. Periksa ulang sebelum rilis.

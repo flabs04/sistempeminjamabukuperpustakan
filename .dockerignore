@@ -1,0 +1,13 @@
+.git
+.next
+.env*
+!.env.example
+node_modules
+storage
+context
+tests
+.agents
+.claude
+_bmad
+_bmad-output
+openspec

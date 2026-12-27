@@ -4,12 +4,13 @@ Setiap fase dapat dipakai sendiri. Jangan mulai fase berikutnya sebelum **Selesa
 
 ## Fase 0: Fondasi
 
-- [ ] Salin template (commit `89c1565`), hapus halaman yang tidak dipakai (ARCHITECTURE bagian 4)
-- [ ] Merek, navigasi, dan teks bahasa Indonesia; `DEMO_NOW = null`
-- [ ] PostgreSQL, Drizzle, migrasi pertama, data awal
-- [ ] Better Auth, tiga peran, perintah CLI untuk admin pertama
-- [ ] Adapter HTTP, format error, pemeriksa hak akses
-- [ ] Docker Compose lokal dan CI
+- [x] Salin template (commit `89c1565`), hapus halaman yang tidak dipakai (ARCHITECTURE bagian 4)
+- [x] Merek, navigasi, dan teks bahasa Indonesia; `DEMO_NOW = null`
+- [x] PostgreSQL, Drizzle, migrasi pertama, data awal
+- [x] Better Auth, tiga peran, perintah CLI untuk admin pertama
+- [x] Adapter HTTP, format error, pemeriksa hak akses
+- [x] Docker Compose lokal dan CI
+- [ ] CI hijau di GitHub dan image Docker berhasil dibuat (belum pernah dijalankan)
 
 **Selesai bila:** petugas bisa login, akses tanpa login ditolak, dan CI hijau.
 

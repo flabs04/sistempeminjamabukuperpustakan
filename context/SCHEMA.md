@@ -1,6 +1,6 @@
 # Skema Database
 
-PostgreSQL 17+. 28 tabel. SQL di bagian 4 adalah acuan; `server/db/schema.ts` (Drizzle) harus menghasilkan struktur yang sama.
+PostgreSQL 16 atau lebih baru. 28 tabel. SQL di bagian 4 adalah acuan; `server/db/schema.ts` (Drizzle) harus menghasilkan struktur yang sama.
 
 ## 1. Relasi
 
@@ -92,6 +92,7 @@ CREATE TABLE "user" (
   image          text,
   role           user_role NOT NULL DEFAULT 'viewer',
   is_active      boolean NOT NULL DEFAULT true,
+  last_sign_in_at timestamptz,
   created_at     timestamptz NOT NULL DEFAULT now(),
   updated_at     timestamptz NOT NULL DEFAULT now()
 );

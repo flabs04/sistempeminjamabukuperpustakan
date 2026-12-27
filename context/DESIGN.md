@@ -99,7 +99,7 @@ Tombol utama: **Mulai scan**.
 
 ### Buku
 
-Mengikuti pola `features/users/users-page.tsx`: tab tersimpan, filter, tabel, paginasi, aksi massal.
+Mengikuti pola `features/users/users-page.tsx`: tab, filter, tabel, paginasi. Aksi massal memakai `kit/ui-patterns/bulk-action-bar.tsx`.
 
 - Kolom: sampul + judul + penulis, ISBN, kategori, rak, tersedia/total, status.
 - Tab: Semua, Tersedia, Habis, Diarsipkan. Aksi massal: cetak label, ekspor CSV.

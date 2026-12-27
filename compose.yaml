@@ -1,0 +1,54 @@
+# Production stack for one server. Local development only needs the database:
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d postgres
+name: perpustakaan
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://perpus:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/perpus
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+  BETTER_AUTH_URL: https://${DOMAIN:?set DOMAIN}
+  TZ: Asia/Jakarta
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: perpus
+      POSTGRES_DB: perpus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U perpus -d perpus"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Runs once per deploy, before web starts.
+  migrate:
+    build: { context: ., target: tools }
+    environment: *app-env
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  web:
+    build: { context: ., target: web }
+    restart: unless-stopped
+    environment: *app-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [web]
+
+volumes:
+  postgres:
+  caddy:
